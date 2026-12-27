@@ -205,4 +205,56 @@ footer,
   width: 0%;
   z-index: 60;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
+/* Патч под шапку и кнопку из index.html */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.navigation a {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: 0.18s ease;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: rgba(255, 122, 26, 0.45);
+}
+
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #e65c00);
+  color: #0c0d10;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: 0.18s ease;
+}
+
+.header-button:hover {
+  color: #0c0d10;
+  filter: brightness(1.08);
+}
+
