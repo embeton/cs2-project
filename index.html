@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -22,6 +21,7 @@
             <a href="#about">О проекте</a>
             <a href="#science">Исследование</a>
             <a href="#reaction">Тест реакции</a>
+            <a href="#glossary">Термины</a>
             <a href="#results">Выводы</a>
         </nav>
 
@@ -68,7 +68,7 @@
 
             <div class="hero-bottom">
                 <span>CS2 / COGNITIVE RESEARCH</span>
-                <span>01 — 04</span>
+                <span>01 — 05</span>
             </div>
 
         </section>
@@ -99,7 +99,7 @@
                     <h3>СКОРОСТЬ РЕАКЦИИ</h3>
                     <p>
                         Как быстро человек способен замечать сигнал
-                        и отвечать на него?
+                        и отвечать на него с учётом контекста?
                     </p>
                 </div>
 
@@ -119,7 +119,7 @@
                     <h3>КОНЦЕНТРАЦИЯ</h3>
                     <p>
                         Насколько долго человек может
-                        сохранять сосредоточенность?
+                        сохранять сосредоточенность без перегрузки?
                     </p>
                 </div>
 
@@ -179,6 +179,61 @@
                 в повседневной жизни. Это необходимо проверять экспериментально.
             </p>
 
+            <!-- МИФ VS НАУЧНЫЙ ФАКТ -->
+            <div class="sub-block">
+                <h3>МИФ И НАУЧНЫЙ ФАКТ</h3>
+                <div class="accordion-list">
+                    <details class="accordion-item">
+                        <summary>Миф: «Чем больше часов в CS2, тем выше общий интеллект»</summary>
+                        <p>
+                            Факт: исследования (Green &amp; Bavelier, Bediou et al.) говорят о связи
+                            опыта динамичных игр с отдельными показателями зрительного внимания,
+                            но не доказывают универсального роста всех когнитивных способностей.
+                        </p>
+                    </details>
+                    <details class="accordion-item">
+                        <summary>Миф: «Если у игрока быстрый клик на сайте, у него идеальная реакция»</summary>
+                        <p>
+                            Факт: браузерный тест измеряет простую реакцию и зависит от монитора,
+                            мыши и ОС. В матче добавляются распознавание контекста, тактика и командный колл.
+                        </p>
+                    </details>
+                    <details class="accordion-item">
+                        <summary>Миф: «Тренировка в игре заменяет сон и восстановление»</summary>
+                        <p>
+                            Факт: недосып и долгие сессии без перерывов ухудшают устойчивость внимания
+                            и повышают разброс результатов.
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- ФАКТОРЫ ЗАДЕРЖКИ -->
+            <div class="sub-block">
+                <h3>ФАКТОРЫ, ВЛИЯЮЩИЕ НА РЕЗУЛЬТАТ ТЕСТА</h3>
+                <div class="factors-grid" id="factors-grid">
+                    <label class="factor-check">
+                        <input type="checkbox" data-factor="Сон менее 7 ч">
+                        <span>Сон менее 7 часов накануне</span>
+                    </label>
+                    <label class="factor-check">
+                        <input type="checkbox" data-factor="Монитор 60 Гц">
+                        <span>Монитор 60 Гц (выше задержка кадра)</span>
+                    </label>
+                    <label class="factor-check">
+                        <input type="checkbox" data-factor="Шум / отвлечения">
+                        <span>Посторонний шум или уведомления</span>
+                    </label>
+                    <label class="factor-check">
+                        <input type="checkbox" data-factor="Усталость после матчей">
+                        <span>Усталость после длительной игры</span>
+                    </label>
+                </div>
+                <p class="research-note" id="factors-summary">
+                    Отметь факторы перед тестом — они автоматически добавятся в строку для протокола.
+                </p>
+            </div>
+
         </section>
 
 
@@ -193,32 +248,121 @@
             </h2>
 
             <p class="section-description">
-                Проверь, насколько быстро ты реагируешь
-                на визуальный сигнал.
+                Выбери режим, пройди серию из 5 попыток и сравни
+                простую зрительную реакцию, реакцию выбора и слуховой отклик.
             </p>
 
             <div class="reaction-container">
 
+                <div class="test-modes" role="tablist" aria-label="Режимы теста реакции">
+                    <button type="button" class="mode-button is-active" data-mode="simple">
+                        Простая реакция
+                    </button>
+                    <button type="button" class="mode-button" data-mode="choice">
+                        Реакция выбора
+                    </button>
+                    <button type="button" class="mode-button" data-mode="audio">
+                        Слуховой тест
+                    </button>
+                </div>
+
                 <div class="reaction-screen" id="reaction-screen">
 
-                    <div class="reaction-circle">⚡</div>
+                    <div class="reaction-circle" id="reaction-icon">⚡</div>
 
                     <h3 id="reaction-message">ГОТОВ К ТЕСТУ?</h3>
 
                     <p id="reaction-hint">
-                        Нажми кнопку ниже, чтобы начать
+                        Нажми кнопку ниже, чтобы начать серию из 5 попыток
                     </p>
 
                 </div>
 
-                <button id="start-button" class="primary-button">
-                    НАЧАТЬ ТЕСТ
-                </button>
+                <div class="reaction-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Медиана</span>
+                        <span class="stat-value" id="stat-median">—</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Лучший</span>
+                        <span class="stat-value" id="stat-best">—</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Попытки</span>
+                        <span class="stat-value" id="stat-progress">0 / 5</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Фальстарты</span>
+                        <span class="stat-value" id="stat-false">0</span>
+                    </div>
+                </div>
+
+                <div class="reaction-actions">
+                    <button id="start-button" class="primary-button" type="button">
+                        НАЧАТЬ ТЕСТ
+                    </button>
+                    <button id="copy-protocol-button" class="ghost-button" type="button">
+                        СКОПИРОВАТЬ ДЛЯ ПРОТОКОЛА
+                    </button>
+                    <button id="clear-history-button" class="ghost-button" type="button">
+                        ОЧИСТИТЬ ИСТОРИЮ
+                    </button>
+                </div>
 
                 <div id="reaction-result" class="reaction-result">
                     ТВОЙ РЕЗУЛЬТАТ ПОЯВИТСЯ ЗДЕСЬ
                 </div>
 
+                <div class="history-box">
+                    <div class="history-title">ПОСЛЕДНИЕ СЕРИИ (LOCALSTORAGE)</div>
+                    <ul class="history-list" id="history-list">
+                        <li>Пока нет сохранённых серий.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ГЛОССАРИЙ -->
+        <section class="section science-section" id="glossary">
+
+            <div class="section-label">04 / СЛОВАРЬ ТЕРМИНОВ</div>
+
+            <h2>
+                КЛЮЧЕВЫЕ <span>ПОНЯТИЯ</span>
+            </h2>
+
+            <div class="accordion-list">
+                <details class="accordion-item">
+                    <summary>Концентрация и устойчивость внимания</summary>
+                    <p>
+                        Концентрация — степень сосредоточенности на задаче; устойчивость —
+                        способность сохранять этот фокус в течение времени.
+                    </p>
+                </details>
+                <details class="accordion-item">
+                    <summary>Переключение и распределение внимания</summary>
+                    <p>
+                        Переключение — смена объекта контроля (например, прицел → мини-карта).
+                        Распределение — одновременный учёт нескольких сигналов.
+                    </p>
+                </details>
+                <details class="accordion-item">
+                    <summary>Простая реакция vs реакция выбора</summary>
+                    <p>
+                        Простая реакция — ответ на один сигнал одним действием.
+                        Реакция выбора требует распознать стимул и решить, нажимать ли вообще.
+                    </p>
+                </details>
+                <details class="accordion-item">
+                    <summary>Перенос навыка</summary>
+                    <p>
+                        Проявление освоенного умения в других задачах за пределами исходной игры
+                        или тренажёра.
+                    </p>
+                </details>
             </div>
 
         </section>
@@ -227,7 +371,7 @@
         <!-- ВЫВОДЫ -->
         <section class="section conclusion-section" id="results">
 
-            <div class="section-label">04 / ЗАКЛЮЧЕНИЕ</div>
+            <div class="section-label">05 / ЗАКЛЮЧЕНИЕ</div>
 
             <h2>
                 ИГРАЕМ.<br>
@@ -249,6 +393,12 @@
                     а проверить гипотезу с помощью научных источников
                     и собственного практического исследования.
                 </p>
+
+                <p class="disclaimer-note">
+                    Дисклеймер: сайт носит учебно-ознакомительный характер;
+                    тесты не являются медицинской или психологической диагностикой.
+                    Источники: Green &amp; Bavelier (2003), Dye et al. (2009), Bediou et al. (2018).
+                </p>
             </div>
 
         </section>
@@ -263,7 +413,7 @@
 
         <p>
             Индивидуальный исследовательский проект
-            · 2026
+            · 2026–2027
         </p>
 
         <span>REACTION & FOCUS</span>
